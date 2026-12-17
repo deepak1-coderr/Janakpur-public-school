@@ -1,0 +1,26 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply bg-warm text-ink font-sans antialiased; overflow-x: hidden; }
+h1,h2,h3 { @apply font-serif; }
+:focus-visible { outline: 3px solid #861B36; outline-offset: 2px; }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .sec { @apply py-16 md:py-24; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 disabled:opacity-60; }
+  .btn-m { @apply btn bg-maroon text-white hover:bg-[#6d1430]; }
+  .btn-o { @apply btn border border-charcoal/20 bg-white hover:border-maroon hover:text-maroon; }
+  .btn-w { @apply btn border border-white/70 text-white hover:bg-white hover:text-ink; }
+  .card { @apply relative overflow-hidden rounded-3xl border border-mist bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-lift; }
+  .panel { @apply rounded-3xl border border-mist bg-white shadow-soft; }
+  .field { @apply mt-1 w-full rounded-2xl border border-mist bg-white px-4 py-3 text-base focus:border-maroon; }
+  .tag { @apply inline-block rounded-full bg-mist px-3 py-1 text-xs font-medium text-charcoal; }
+  .rule::after { content: ''; @apply mt-4 block h-[3px] w-14 rounded-full bg-maroon; }
+  .wave { display: block; width: 100%; height: 48px; margin-bottom: -1px; }
+}
+/* subtle pointer light on cards; mouse devices only */
+@media (hover: hover) and (pointer: fine) {
+  .card::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 1;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(134,27,54,.10), transparent 70%); }
+  .card:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none !important; transition: none !important; } }
